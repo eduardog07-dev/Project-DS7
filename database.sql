@@ -37,14 +37,10 @@ anio INT,
 imagen VARCHAR(255),
 id_genero INT NOT NULL,
 created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
-
-```
 CONSTRAINT fk_pelicula_genero
     FOREIGN KEY (id_genero)
     REFERENCES generos(id)
     ON DELETE CASCADE
-```
-
 );
 
 -- ===========================
@@ -55,8 +51,6 @@ CREATE TABLE IF NOT EXISTS preferencias (
 id INT AUTO_INCREMENT PRIMARY KEY,
 id_usuario INT NOT NULL,
 id_genero INT NOT NULL,
-
-```
 CONSTRAINT fk_pref_usuario
     FOREIGN KEY (id_usuario)
     REFERENCES usuarios(id)
@@ -66,8 +60,6 @@ CONSTRAINT fk_pref_genero
     FOREIGN KEY (id_genero)
     REFERENCES generos(id)
     ON DELETE CASCADE
-```
-
 );
 
 -- ===========================
@@ -79,8 +71,6 @@ id INT AUTO_INCREMENT PRIMARY KEY,
 id_usuario INT NOT NULL,
 id_pelicula INT NOT NULL,
 fecha_vista DATETIME DEFAULT CURRENT_TIMESTAMP,
-
-```
 CONSTRAINT fk_hist_usuario
     FOREIGN KEY (id_usuario)
     REFERENCES usuarios(id)
@@ -90,8 +80,6 @@ CONSTRAINT fk_hist_pelicula
     FOREIGN KEY (id_pelicula)
     REFERENCES peliculas(id)
     ON DELETE CASCADE
-```
-
 );
 
 -- ===========================
@@ -105,8 +93,6 @@ id_pelicula INT NOT NULL,
 puntuacion INT NOT NULL,
 comentario TEXT,
 fecha DATETIME DEFAULT CURRENT_TIMESTAMP,
-
-```
 CONSTRAINT fk_cal_usuario
     FOREIGN KEY (id_usuario)
     REFERENCES usuarios(id)
@@ -116,8 +102,6 @@ CONSTRAINT fk_cal_pelicula
     FOREIGN KEY (id_pelicula)
     REFERENCES peliculas(id)
     ON DELETE CASCADE
-```
-
 );
 
 -- ===========================
@@ -203,14 +187,14 @@ VALUES
 (
 1,
 'Administrador',
-'[admin@ds7.com](mailto:admin@ds7.com)',
+'admin@ds7.com',
 '$2y$10$8Wq6vX9q8y0K2xV3YbXfV.9lL3N6HqH8xq9D7v4T8mYJ2xP1u9J6u',
 'admin'
 ),
 (
 2,
 'Alejandro',
-'[alejandro@test.com](mailto:alejandro@test.com)',
+'alejandro@test.com',
 '$2y$10$8Wq6vX9q8y0K2xV3YbXfV.9lL3N6HqH8xq9D7v4T8mYJ2xP1u9J6u',
 'usuario'
 );
