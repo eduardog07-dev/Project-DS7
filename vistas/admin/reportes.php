@@ -1,4 +1,11 @@
-<?php require 'vistas/layout/menu.php'; ?>
+<?php
+if (!defined('APP_INICIO')) {
+    http_response_code(403);
+    exit;
+}
+
+require 'vistas/layout/menu.php';
+?>
 <link rel="stylesheet" href="assets/css/estilos.css">
 <h1>Reportes Administrativos</h1>
 
@@ -7,17 +14,17 @@
 <ul>
     <li>
         Total de películas:
-        <strong><?= htmlspecialchars($totalPeliculas['total']) ?></strong>
+        <strong><?= escapar($totalPeliculas['total']) ?></strong>
     </li>
 
     <li>
         Total de usuarios:
-        <strong><?= htmlspecialchars($totalUsuarios['total']) ?></strong>
+        <strong><?= escapar($totalUsuarios['total']) ?></strong>
     </li>
 
     <li>
         Total de calificaciones:
-        <strong><?= htmlspecialchars($totalCalificaciones['total']) ?></strong>
+        <strong><?= escapar($totalCalificaciones['total']) ?></strong>
     </li>
 </ul>
 
@@ -41,9 +48,9 @@
         <?php foreach($peliculasMasCalificadas as $pelicula): ?>
 
             <tr>
-                <td><?= htmlspecialchars($pelicula['titulo']) ?></td>
-                <td><?= htmlspecialchars($pelicula['total_calificaciones']) ?></td>
-                <td><?= htmlspecialchars($pelicula['promedio']) ?></td>
+                <td><?= escapar($pelicula['titulo']) ?></td>
+                <td><?= escapar($pelicula['total_calificaciones']) ?></td>
+                <td><?= escapar($pelicula['promedio']) ?></td>
             </tr>
 
         <?php endforeach; ?>
@@ -71,8 +78,8 @@
         <?php foreach($usuariosMasActivos as $usuario): ?>
 
             <tr>
-                <td><?= htmlspecialchars($usuario['nombre']) ?></td>
-                <td><?= htmlspecialchars($usuario['total_vistas']) ?></td>
+                <td><?= escapar($usuario['nombre']) ?></td>
+                <td><?= escapar($usuario['total_vistas']) ?></td>
             </tr>
 
         <?php endforeach; ?>
@@ -100,8 +107,8 @@
         <?php foreach($generosMasVistos as $genero): ?>
 
             <tr>
-                <td><?= htmlspecialchars($genero['genero']) ?></td>
-                <td><?= htmlspecialchars($genero['total_vistas']) ?></td>
+                <td><?= escapar($genero['genero']) ?></td>
+                <td><?= escapar($genero['total_vistas']) ?></td>
             </tr>
 
         <?php endforeach; ?>

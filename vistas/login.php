@@ -1,36 +1,75 @@
+<?php
+if (!defined('APP_INICIO')) {
+    http_response_code(403);
+    exit;
+}
+
+$errorLogin = obtenerFlash('login_error');
+?>
 <!DOCTYPE html>
 <html lang="es">
 
 <head>
     <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Login</title>
+    <link rel="stylesheet" href="assets/css/estilos.css">
 </head>
 
-<body>
+<body class="auth-page">
 
-<h1>Iniciar Sesión</h1>
+<main class="auth-card">
 
-<form method="POST" action="index.php?accion=procesar_login">
+    <span class="hero-eyebrow">
+        Acceso a cartelera
+    </span>
 
-    <label>Email</label><br>
-    <input type="email" name="email" required>
+    <h1>Iniciar Sesión</h1>
 
-    <br><br>
+    <?php if($errorLogin): ?>
 
-    <label>Contraseña</label><br>
-    <input type="password" name="password" required>
+        <div class="alerta alerta-error">
+            <?= escapar($errorLogin) ?>
+        </div>
 
-    <br><br>
+    <?php endif; ?>
 
-    <button type="submit">
-        Entrar
-    </button>
+    <form method="POST" action="index.php?accion=procesar_login">
 
-</form>
+        <input
+            type="hidden"
+            name="csrf_token"
+            value="<?= generarTokenCSRF() ?>">
 
-<a href="index.php?accion=registro">
-    Registrarse
-</a>
+        <label>Email</label>
+        <input
+            type="email"
+            name="email"
+            maxlength="150"
+            autocomplete="username"
+            required>
+
+        <label>Contraseña</label>
+        <input
+            type="password"
+            name="password"
+            maxlength="72"
+            autocomplete="current-password"
+            required>
+
+        <br><br>
+
+        <button type="submit">
+            Entrar
+        </button>
+
+    </form>
+
+    <a href="index.php?accion=registro">
+        Crear cuenta
+    </a>
+
+</main>
 
 </body>
 

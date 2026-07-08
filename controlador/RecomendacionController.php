@@ -30,13 +30,25 @@ class RecomendacionController
     {
         $idUsuario = $_SESSION['usuario_id'];
 
-        if ($_SERVER['REQUEST_METHOD'] === 'POST') {
+        if (esMetodoPost()) {
 
             validarTokenCSRF($_POST['csrf_token'] ?? '');
 
             $generos = $_POST['generos'] ?? [];
 
+            if (!is_array($generos)) {
+                $generos = [];
+            }
+
             $generos = array_map('intval', $generos);
+            $generos = array_values(
+                array_unique(
+                    array_filter(
+                        $generos,
+                        fn($idGenero) => $idGenero >= 1 && $idGenero <= 5
+                    )
+                )
+            );
 
             $this->preferenciaModel->guardar(
                 $idUsuario,
@@ -67,11 +79,19 @@ class RecomendacionController
 
     public function cartelera()
     {
-        $busqueda = $_GET['q'] ?? '';
-        $orden = $_GET['orden'] ?? 'titulo';
+        $busqueda = obtenerTexto($_GET, 'q', 100);
+        $orden = obtenerTexto($_GET, 'orden', 30);
 
-        $busqueda = sanitizar($busqueda);
-        $orden = sanitizar($orden);
+        $ordenesPermitidos = [
+            'titulo',
+            'mejor_calificadas',
+            'mas_vistas',
+            'recientes'
+        ];
+
+        if (!in_array($orden, $ordenesPermitidos, true)) {
+            $orden = 'titulo';
+        }
 
         $peliculas =
             $this->peliculaModel
@@ -86,7 +106,7 @@ class RecomendacionController
     public function detalle()
     {
         $idPelicula =
-            (int) ($_GET['id'] ?? 0);
+            obtenerEntero($_GET, 'id');
 
         $pelicula =
             $this->peliculaModel
@@ -104,19 +124,19 @@ class RecomendacionController
                 $idPelicula
             );
 
-        if ($_SERVER['REQUEST_METHOD'] === 'POST') {
+        if (esMetodoPost()) {
 
             validarTokenCSRF($_POST['csrf_token'] ?? '');
 
             $puntuacion =
-                (int) ($_POST['puntuacion'] ?? 0);
+                obtenerEntero($_POST, 'puntuacion');
 
             if ($puntuacion < 1 || $puntuacion > 5) {
                 die("Puntuación inválida.");
             }
 
             $comentario =
-                sanitizar($_POST['comentario'] ?? '');
+                obtenerTexto($_POST, 'comentario', 1000);
 
             if (empty($comentario)) {
                 die("El comentario no puede estar vacío.");

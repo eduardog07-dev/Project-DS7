@@ -28,13 +28,23 @@ class AdminController
 
     public function crear()
     {
-        if ($_SERVER['REQUEST_METHOD'] === 'POST') {
+        if (esMetodoPost()) {
 
-            $titulo = sanitizar($_POST['titulo']);
-            $descripcion = sanitizar($_POST['descripcion']);
-            $anio = (int) $_POST['anio'];
-            $imagen = sanitizar($_POST['imagen']);
-            $id_genero = (int) $_POST['id_genero'];
+            validarTokenCSRF($_POST['csrf_token'] ?? '');
+
+            $titulo = obtenerTexto($_POST, 'titulo', 200);
+            $descripcion = obtenerTexto($_POST, 'descripcion', 2000);
+            $anio = obtenerEntero($_POST, 'anio');
+            $imagen = obtenerTexto($_POST, 'imagen', 255);
+            $id_genero = obtenerEntero($_POST, 'id_genero');
+
+            $this->validarDatosPelicula(
+                $titulo,
+                $descripcion,
+                $anio,
+                $imagen,
+                $id_genero
+            );
 
             $this->peliculaModel->crear(
                 $titulo,
@@ -53,15 +63,30 @@ class AdminController
 
     public function editar()
     {
-        $id = (int) $_GET['id'];
+        $id = obtenerEntero($_GET, 'id');
 
-        if ($_SERVER['REQUEST_METHOD'] === 'POST') {
+        if ($id <= 0) {
+            header("Location: index.php?accion=listar_peliculas");
+            exit;
+        }
 
-            $titulo = sanitizar($_POST['titulo']);
-            $descripcion = sanitizar($_POST['descripcion']);
-            $anio = (int) $_POST['anio'];
-            $imagen = sanitizar($_POST['imagen']);
-            $id_genero = (int) $_POST['id_genero'];
+        if (esMetodoPost()) {
+
+            validarTokenCSRF($_POST['csrf_token'] ?? '');
+
+            $titulo = obtenerTexto($_POST, 'titulo', 200);
+            $descripcion = obtenerTexto($_POST, 'descripcion', 2000);
+            $anio = obtenerEntero($_POST, 'anio');
+            $imagen = obtenerTexto($_POST, 'imagen', 255);
+            $id_genero = obtenerEntero($_POST, 'id_genero');
+
+            $this->validarDatosPelicula(
+                $titulo,
+                $descripcion,
+                $anio,
+                $imagen,
+                $id_genero
+            );
 
             $this->peliculaModel->actualizar(
                 $id,
@@ -78,30 +103,35 @@ class AdminController
 
         $pelicula = $this->peliculaModel->obtenerPorId($id);
 
+        if (!$pelicula) {
+            header("Location: index.php?accion=listar_peliculas");
+            exit;
+        }
+
         require 'vistas/admin/editar.php';
     }
 
     public function eliminar()
-{
-    if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
+    {
+        if (!esMetodoPost()) {
+            header("Location: index.php?accion=listar_peliculas");
+            exit;
+        }
+
+        validarTokenCSRF($_POST['csrf_token'] ?? '');
+
+        $id = obtenerEntero($_POST, 'id');
+
+        if ($id <= 0) {
+            header("Location: index.php?accion=listar_peliculas");
+            exit;
+        }
+
+        $this->peliculaModel->eliminar($id);
+
         header("Location: index.php?accion=listar_peliculas");
         exit;
     }
-
-    validarTokenCSRF($_POST['csrf_token'] ?? '');
-
-    $id = (int) ($_POST['id'] ?? 0);
-
-    if ($id <= 0) {
-        header("Location: index.php?accion=listar_peliculas");
-        exit;
-    }
-
-    $this->peliculaModel->eliminar($id);
-
-    header("Location: index.php?accion=listar_peliculas");
-    exit;
-}
 
     public function reportes()
     {
@@ -124,5 +154,36 @@ class AdminController
             $this->peliculaModel->generosMasVistos();
 
         require 'vistas/admin/reportes.php';
+    }
+
+    private function validarDatosPelicula(
+        $titulo,
+        $descripcion,
+        $anio,
+        $imagen,
+        $idGenero
+    )
+    {
+        $anioMaximo = (int) date('Y') + 1;
+
+        if (
+            empty($titulo) ||
+            empty($descripcion) ||
+            empty($imagen)
+        ) {
+            die("Todos los campos de la película son obligatorios");
+        }
+
+        if ($anio < 1888 || $anio > $anioMaximo) {
+            die("El año de la película no es válido");
+        }
+
+        if ($idGenero < 1 || $idGenero > 5) {
+            die("El género seleccionado no es válido");
+        }
+
+        if (!preg_match('/^[a-zA-Z0-9_.-]+\.(jpg|jpeg|png|webp)$/i', $imagen)) {
+            die("El nombre de imagen no es válido");
+        }
     }
 }

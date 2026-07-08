@@ -1,4 +1,11 @@
-<?php require 'vistas/layout/menu.php'; ?>
+<?php
+if (!defined('APP_INICIO')) {
+    http_response_code(403);
+    exit;
+}
+
+require 'vistas/layout/menu.php';
+?>
 
 <h1>Listado de Películas</h1>
 
@@ -23,19 +30,19 @@
         <tr>
 
             <td>
-                <?= htmlspecialchars($pelicula['id']) ?>
+                <?= escapar($pelicula['id']) ?>
             </td>
 
             <td>
-                <?= htmlspecialchars($pelicula['titulo']) ?>
+                <?= escapar($pelicula['titulo']) ?>
             </td>
 
             <td>
-                <?= htmlspecialchars($pelicula['genero']) ?>
+                <?= escapar($pelicula['genero']) ?>
             </td>
 
             <td>
-                <?= htmlspecialchars($pelicula['anio']) ?>
+                <?= escapar($pelicula['anio']) ?>
             </td>
 
             <td>
@@ -44,14 +51,15 @@
 
                     <a
                         class="btn-accion btn-editar"
-                        href="index.php?accion=editar_pelicula&id=<?= $pelicula['id'] ?>">
+                        href="index.php?accion=editar_pelicula&id=<?= (int) $pelicula['id'] ?>">
                         Editar
                     </a>
 
                     <form
                         method="POST"
                         action="index.php?accion=eliminar_pelicula"
-                        style="display:inline;">
+                        class="form-inline"
+                        data-confirm="¿Desea eliminar esta película?">
 
                         <input
                             type="hidden"
@@ -61,12 +69,11 @@
                         <input
                             type="hidden"
                             name="id"
-                            value="<?= htmlspecialchars($pelicula['id']) ?>">
+                            value="<?= escapar($pelicula['id']) ?>">
 
                         <button
                             type="submit"
-                            class="btn-accion btn-eliminar"
-                            onclick="return confirm('¿Desea eliminar esta película?')">
+                            class="btn-accion btn-eliminar">
                             Eliminar
                         </button>
 

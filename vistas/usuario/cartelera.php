@@ -1,4 +1,11 @@
-<?php require 'vistas/layout/menu.php'; ?>
+<?php
+if (!defined('APP_INICIO')) {
+    http_response_code(403);
+    exit;
+}
+
+require 'vistas/layout/menu.php';
+?>
 
 <h1>Cartelera de Películas</h1>
 
@@ -17,7 +24,8 @@
         type="text"
         name="q"
         placeholder="Buscar por título, género o año"
-        value="<?= htmlspecialchars($_GET['q'] ?? '') ?>">
+        maxlength="100"
+        value="<?= escapar($busqueda ?? '') ?>">
 
     <br><br>
 
@@ -25,19 +33,19 @@
     <br>
 
     <select name="orden">
-        <option value="titulo" <?= ($_GET['orden'] ?? '') === 'titulo' ? 'selected' : '' ?>>
+        <option value="titulo" <?= ($orden ?? '') === 'titulo' ? 'selected' : '' ?>>
             Nombre
         </option>
 
-        <option value="mejor_calificadas" <?= ($_GET['orden'] ?? '') === 'mejor_calificadas' ? 'selected' : '' ?>>
+        <option value="mejor_calificadas" <?= ($orden ?? '') === 'mejor_calificadas' ? 'selected' : '' ?>>
             Mejor calificadas
         </option>
 
-        <option value="mas_vistas" <?= ($_GET['orden'] ?? '') === 'mas_vistas' ? 'selected' : '' ?>>
+        <option value="mas_vistas" <?= ($orden ?? '') === 'mas_vistas' ? 'selected' : '' ?>>
             Más vistas
         </option>
 
-        <option value="recientes" <?= ($_GET['orden'] ?? '') === 'recientes' ? 'selected' : '' ?>>
+        <option value="recientes" <?= ($orden ?? '') === 'recientes' ? 'selected' : '' ?>>
             Más recientes
         </option>
     </select>
@@ -67,22 +75,22 @@
         <div class="card">
 
             <h3>
-                <?= htmlspecialchars($pelicula['titulo']) ?>
+                <?= escapar($pelicula['titulo']) ?>
             </h3>
 
             <p>
-                <?= htmlspecialchars($pelicula['descripcion']) ?>
+                <?= escapar($pelicula['descripcion']) ?>
             </p>
 
             <p>
                 <strong>Año:</strong>
-                <?= htmlspecialchars($pelicula['anio']) ?>
+                <?= escapar($pelicula['anio']) ?>
             </p>
 
             <p>
                 <strong>Género:</strong>
                 <span class="badge">
-                    <?= htmlspecialchars($pelicula['genero']) ?>
+                    <?= escapar($pelicula['genero']) ?>
                 </span>
             </p>
 
@@ -91,7 +99,7 @@
 
                 <?php if($pelicula['promedio_calificacion']): ?>
 
-                    ⭐ <?= htmlspecialchars($pelicula['promedio_calificacion']) ?>/5
+                    ⭐ <?= escapar($pelicula['promedio_calificacion']) ?>/5
 
                 <?php else: ?>
 
@@ -102,15 +110,15 @@
 
             <p>
                 <strong>Total de calificaciones:</strong>
-                <?= htmlspecialchars($pelicula['total_calificaciones']) ?>
+                <?= escapar($pelicula['total_calificaciones']) ?>
             </p>
 
             <p>
                 <strong>Vistas:</strong>
-                <?= htmlspecialchars($pelicula['total_vistas']) ?>
+                <?= escapar($pelicula['total_vistas']) ?>
             </p>
 
-            <a href="index.php?accion=detalle&id=<?= $pelicula['id'] ?>">
+            <a href="index.php?accion=detalle&id=<?= (int) $pelicula['id'] ?>">
                 Ver detalle
             </a>
 
