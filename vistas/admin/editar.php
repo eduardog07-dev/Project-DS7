@@ -1,27 +1,39 @@
-<?php require 'vistas/layout/menu.php'; ?>
+<?php
+if (!defined('APP_INICIO')) {
+    http_response_code(403);
+    exit;
+}
+
+require 'vistas/layout/menu.php';
+?>
 <link rel="stylesheet" href="assets/css/estilos.css">
 <h1>Editar Película</h1>
 
 <form method="POST">
 
     <input
+        type="hidden"
+        name="csrf_token"
+        value="<?= generarTokenCSRF() ?>">
+
+    <input
         type="text"
         name="titulo"
-        value="<?= htmlspecialchars($pelicula['titulo']) ?>"
+        value="<?= escapar($pelicula['titulo']) ?>"
         required>
 
     <br><br>
 
     <textarea
         name="descripcion"
-        required><?= htmlspecialchars($pelicula['descripcion']) ?></textarea>
+        required><?= escapar($pelicula['descripcion']) ?></textarea>
 
     <br><br>
 
     <input
         type="number"
         name="anio"
-        value="<?= htmlspecialchars($pelicula['anio']) ?>"
+        value="<?= escapar($pelicula['anio']) ?>"
         required>
 
     <br><br>
@@ -29,7 +41,7 @@
     <input
         type="text"
         name="imagen"
-        value="<?= htmlspecialchars($pelicula['imagen']) ?>"
+        value="<?= escapar($pelicula['imagen']) ?>"
         required>
 
     <br><br>

@@ -1,0 +1,14 @@
+Options -Indexes
+
+<FilesMatch "\.(sql|md|log|ini|bak|old|orig|save)$">
+    Require all denied
+</FilesMatch>
+
+<IfModule mod_rewrite.c>
+    RewriteEngine On
+
+    RewriteRule ^(\.git|\.agents|\.codex)/ - [F,L]
+    RewriteRule ^(config|controlador|helpers|modelo|vistas)/ - [F,L]
+    RewriteRule ^database\.sql$ - [F,L]
+    RewriteRule ^README\.md$ - [F,L]
+</IfModule>

@@ -30,6 +30,10 @@ class Calificacion
             )
             VALUES
             (?, ?, ?, ?)
+            ON DUPLICATE KEY UPDATE
+                puntuacion = VALUES(puntuacion),
+                comentario = VALUES(comentario),
+                fecha = CURRENT_TIMESTAMP
         ";
 
         $stmt =
