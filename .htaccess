@@ -1,0 +1,48 @@
+# =====================================================
+#  MovieMatch DS7 - Endurecimiento del servidor (Apache)
+# =====================================================
+
+# 1) Sin listado de directorios
+Options -Indexes
+
+# 2) Bloquear archivos sensibles por extensión
+<FilesMatch "\.(sql|md|log|ini|bak|old|orig|save|json|lock|sh|yml|yaml|env|dist|cnf|conf)$">
+    Require all denied
+</FilesMatch>
+
+# 3) Bloquear TODOS los archivos ocultos (.git, .env, .gitignore, .htpasswd, etc.)
+<FilesMatch "^\.">
+    Require all denied
+</FilesMatch>
+
+# 4) Bloqueo por ruta (defensa en profundidad si mod_rewrite está activo)
+<IfModule mod_rewrite.c>
+    RewriteEngine On
+
+    # Directorios de control de versiones / agentes
+    RewriteRule (^|/)\.(git|agents|codex|env|svn|hg)(/|$) - [F,L]
+
+    # Directorios internos de la aplicación (solo se incluyen desde PHP)
+    RewriteRule ^(config|controlador|helpers|modelo|vistas)/ - [F,L]
+
+    # Archivos concretos
+    RewriteRule ^database\.sql$ - [F,L]
+    RewriteRule ^README\.md$ - [F,L]
+</IfModule>
+
+# 5) Cabeceras de seguridad de respaldo (aplican también a estáticos/assets)
+<IfModule mod_headers.c>
+    Header always set X-Content-Type-Options "nosniff"
+    Header always set X-Frame-Options "DENY"
+    Header always set Referrer-Policy "strict-origin-when-cross-origin"
+    Header always set Permissions-Policy "geolocation=(), microphone=(), camera=()"
+
+    # HSTS: solo surte efecto cuando el sitio se sirve por HTTPS
+    Header always set Strict-Transport-Security "max-age=31536000; includeSubDomains"
+
+    # No exponer la versión de PHP
+    Header always unset X-Powered-By
+</IfModule>
+
+# 6) Ocultar la firma del servidor
+ServerSignature Off

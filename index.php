@@ -1,8 +1,20 @@
 <?php
 
+define('APP_INICIO', true);
+
+require_once 'helpers/seguridad.php';
+
+configurarEntornoSeguro();
+configurarSesionSegura();
+aplicarCabecerasSeguridad();
+
 session_start();
 
-$accion = $_GET['accion'] ?? 'home';
+$accion = obtenerTexto($_GET, 'accion', 50);
+
+if ($accion === '') {
+    $accion = 'home';
+}
 
 switch ($accion) {
 
@@ -15,11 +27,21 @@ switch ($accion) {
         break;
 
     case 'login':
-        require 'vistas/login.php';
+        require_once 'controlador/AuthController.php';
+
+        $controller = new AuthController();
+
+        $controller->mostrarLogin();
+
         break;
 
     case 'registro':
-        require 'vistas/registro.php';
+        require_once 'controlador/AuthController.php';
+
+        $controller = new AuthController();
+
+        $controller->mostrarRegistro();
+
         break;
 
     // =========================

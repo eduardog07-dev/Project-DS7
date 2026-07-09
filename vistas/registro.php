@@ -1,37 +1,74 @@
+<?php
+if (!defined('APP_INICIO')) {
+    http_response_code(403);
+    exit;
+}
+?>
 <!DOCTYPE html>
 <html lang="es">
 
 <head>
     <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Registro</title>
+    <link rel="stylesheet" href="assets/css/estilos.css">
 </head>
 
-<body>
+<body class="auth-page">
 
-<h1>Registro de Usuario</h1>
+<main class="auth-card">
 
-<form method="POST" action="index.php?accion=procesar_registro">
+    <span class="hero-eyebrow">
+        Nueva función
+    </span>
 
-    <label>Nombre</label><br>
-    <input type="text" name="nombre" required>
+    <h1>Registro de Usuario</h1>
 
-    <br><br>
+    <form method="POST" action="index.php?accion=procesar_registro">
 
-    <label>Email</label><br>
-    <input type="email" name="email" required>
+        <input
+            type="hidden"
+            name="csrf_token"
+            value="<?= generarTokenCSRF() ?>">
 
-    <br><br>
+        <label>Nombre</label>
+        <input
+            type="text"
+            name="nombre"
+            maxlength="100"
+            autocomplete="name"
+            required>
 
-    <label>Contraseña</label><br>
-    <input type="password" name="password" required>
+        <label>Email</label>
+        <input
+            type="email"
+            name="email"
+            maxlength="150"
+            autocomplete="username"
+            required>
 
-    <br><br>
+        <label>Contraseña</label>
+        <input
+            type="password"
+            name="password"
+            minlength="8"
+            maxlength="72"
+            autocomplete="new-password"
+            required>
 
-    <button type="submit">
-        Registrarse
-    </button>
+        <br><br>
 
-</form>
+        <button type="submit">
+            Registrarse
+        </button>
+
+    </form>
+
+    <a href="index.php?accion=login">
+        Ya tengo cuenta
+    </a>
+
+</main>
 
 </body>
 

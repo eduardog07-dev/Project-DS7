@@ -1,69 +1,73 @@
-<?php require 'vistas/layout/menu.php'; ?>
-<link rel="stylesheet" href="assets/css/estilos.css">
-<h1>MovieMatch DS7</h1>
+<?php
+if (!defined('APP_INICIO')) {
+    http_response_code(403);
+    exit;
+}
 
-<?php if(isset($_SESSION['nombre'])): ?>
+require 'vistas/layout/menu.php';
+?>
+<section class="hero-panel">
+    <span class="hero-eyebrow">
+        Cartelera personalizada
+    </span>
 
-    <p>
-        Bienvenido <?= htmlspecialchars($_SESSION['nombre']) ?>
-    </p>
+    <h1>MovieMatch DS7</h1>
 
-    <hr>
+    <?php if(isset($_SESSION['nombre'])): ?>
 
-    <?php if($_SESSION['rol'] === 'admin'): ?>
+        <p>
+            Bienvenido <?= escapar($_SESSION['nombre']) ?>. Explora la cartelera,
+            guarda tus géneros favoritos y califica las películas que vas viendo.
+        </p>
 
-        <a href="index.php?accion=dashboard">
-            Dashboard Admin
-        </a>
+        <div class="action-grid">
 
-        <br><br>
+            <a class="action-tile" href="index.php?accion=cartelera">
+                Cartelera completa
+            </a>
 
-        <a href="index.php?accion=listar_peliculas">
-            Gestionar Películas
-        </a>
+            <a class="action-tile" href="index.php?accion=preferencias">
+                Mis preferencias
+            </a>
 
-        <br><br>
+            <a class="action-tile" href="index.php?accion=recomendaciones">
+                Recomendaciones
+            </a>
 
-        <a href="index.php?accion=reportes">
-            Reportes
-        </a>
+            <a class="action-tile" href="index.php?accion=perfil">
+                Mi perfil
+            </a>
 
-        <br><br>
+            <?php if($_SESSION['rol'] === 'admin'): ?>
+
+                <a class="action-tile" href="index.php?accion=dashboard">
+                    Panel administrador
+                </a>
+
+                <a class="action-tile" href="index.php?accion=listar_peliculas">
+                    Gestionar películas
+                </a>
+
+            <?php endif; ?>
+
+        </div>
+
+    <?php else: ?>
+
+        <p>
+            Crea una cuenta para recibir recomendaciones por género, consultar
+            la cartelera y llevar tu historial de películas.
+        </p>
+
+        <div class="action-grid">
+            <a class="action-tile" href="index.php?accion=login">
+                Iniciar sesión
+            </a>
+
+            <a class="action-tile" href="index.php?accion=registro">
+                Crear cuenta
+            </a>
+        </div>
 
     <?php endif; ?>
-
-    <a href="index.php?accion=perfil">
-        Mi Perfil
-    </a>
-
-    <br><br>
-
-    <a href="index.php?accion=preferencias">
-        Preferencias
-    </a>
-
-    <br><br>
-
-    <a href="index.php?accion=recomendaciones">
-        Recomendaciones
-    </a>
-
-    <br><br>
-
-    <a href="index.php?accion=logout">
-        Cerrar Sesión
-    </a>
-
-<?php else: ?>
-
-    <a href="index.php?accion=login">
-        Iniciar Sesión
-    </a>
-
-    <br><br>
-
-    <a href="index.php?accion=registro">
-        Registrarse
-    </a>
-
-<?php endif; ?>
+</section>

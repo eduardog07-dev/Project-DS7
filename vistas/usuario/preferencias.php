@@ -1,4 +1,11 @@
-<?php require 'vistas/layout/menu.php'; ?>
+<?php
+if (!defined('APP_INICIO')) {
+    http_response_code(403);
+    exit;
+}
+
+require 'vistas/layout/menu.php';
+?>
 
 <h1>Mis Preferencias</h1>
 

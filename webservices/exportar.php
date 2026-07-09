@@ -1,11 +1,30 @@
 <?php
 
+require_once '../helpers/seguridad.php';
 require_once '../config/conexion.php';
+
+configurarEntornoSeguro();
+configurarSesionSegura();
+aplicarCabecerasSeguridad();
+session_start();
+
+requireAdminJson();
 
 $db = new Conexion();
 $conexion = $db->conectar();
 
-$formato = $_GET['formato'] ?? 'json';
+$formato = obtenerTexto($_GET, 'formato', 10);
+
+if ($formato === '') {
+    $formato = 'json';
+}
+
+if (!in_array($formato, ['json', 'xml'], true)) {
+    responderJson([
+        'estado' => 'error',
+        'mensaje' => 'Formato no permitido'
+    ], 400);
+}
 
 $sql = "
     SELECT
@@ -38,33 +57,29 @@ if ($formato === 'xml') {
     $raiz = $xml->createElement('peliculas');
     $xml->appendChild($raiz);
 
+    $agregarElemento = function (
+        DOMDocument $xml,
+        DOMElement $padre,
+        $nombre,
+        $valor
+    ) {
+        $elemento = $xml->createElement($nombre);
+        $elemento->appendChild(
+            $xml->createTextNode((string) $valor)
+        );
+        $padre->appendChild($elemento);
+    };
+
     foreach ($peliculas as $pelicula) {
 
         $item = $xml->createElement('pelicula');
 
-        $item->appendChild(
-            $xml->createElement('id', $pelicula['id'])
-        );
-
-        $item->appendChild(
-            $xml->createElement('titulo', $pelicula['titulo'])
-        );
-
-        $item->appendChild(
-            $xml->createElement('descripcion', $pelicula['descripcion'])
-        );
-
-        $item->appendChild(
-            $xml->createElement('anio', $pelicula['anio'])
-        );
-
-        $item->appendChild(
-            $xml->createElement('imagen', $pelicula['imagen'])
-        );
-
-        $item->appendChild(
-            $xml->createElement('genero', $pelicula['genero'])
-        );
+        $agregarElemento($xml, $item, 'id', $pelicula['id']);
+        $agregarElemento($xml, $item, 'titulo', $pelicula['titulo']);
+        $agregarElemento($xml, $item, 'descripcion', $pelicula['descripcion']);
+        $agregarElemento($xml, $item, 'anio', $pelicula['anio']);
+        $agregarElemento($xml, $item, 'imagen', $pelicula['imagen']);
+        $agregarElemento($xml, $item, 'genero', $pelicula['genero']);
 
         $raiz->appendChild($item);
     }

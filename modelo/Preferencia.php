@@ -27,33 +27,42 @@ class Preferencia
 
     public function guardar($idUsuario, $generos)
     {
-        $sql = "DELETE
-                FROM preferencias
-                WHERE id_usuario = ?";
+        $this->conexion->beginTransaction();
 
-        $stmt = $this->conexion->prepare($sql);
-
-        $stmt->execute([$idUsuario]);
-
-        foreach ($generos as $idGenero) {
-
-            $sql = "INSERT INTO preferencias
-                    (
-                        id_usuario,
-                        id_genero
-                    )
-                    VALUES
-                    (?, ?)";
+        try {
+            $sql = "DELETE
+                    FROM preferencias
+                    WHERE id_usuario = ?";
 
             $stmt = $this->conexion->prepare($sql);
 
-            $stmt->execute([
-                $idUsuario,
-                $idGenero
-            ]);
-        }
+            $stmt->execute([$idUsuario]);
 
-        return true;
+            foreach ($generos as $idGenero) {
+
+                $sql = "INSERT IGNORE INTO preferencias
+                        (
+                            id_usuario,
+                            id_genero
+                        )
+                        VALUES
+                        (?, ?)";
+
+                $stmt = $this->conexion->prepare($sql);
+
+                $stmt->execute([
+                    $idUsuario,
+                    $idGenero
+                ]);
+            }
+
+            $this->conexion->commit();
+
+            return true;
+        } catch (Throwable $e) {
+            $this->conexion->rollBack();
+            throw $e;
+        }
     }
     public function nombresPreferencias($idUsuario)
 {
