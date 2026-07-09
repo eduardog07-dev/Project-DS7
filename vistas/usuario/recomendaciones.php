@@ -1,4 +1,11 @@
-<?php require 'vistas/layout/menu.php'; ?>
+<?php
+if (!defined('APP_INICIO')) {
+    http_response_code(403);
+    exit;
+}
+
+require 'vistas/layout/menu.php';
+?>
 <link rel="stylesheet" href="assets/css/estilos.css">
 <h1>Películas Recomendadas</h1>
 
@@ -15,20 +22,20 @@
     <div class="card">
 
         <h3>
-            <?= htmlspecialchars($pelicula['titulo']) ?>
+            <?= escapar($pelicula['titulo']) ?>
         </h3>
 
         <p>
-            <?= htmlspecialchars($pelicula['descripcion']) ?>
+            <?= escapar($pelicula['descripcion']) ?>
         </p>
 
         <span class="badge">
-        <?= htmlspecialchars($pelicula['genero']) ?>
+        <?= escapar($pelicula['genero']) ?>
         </span>
 
         <br><br>
 
-        <a href="index.php?accion=detalle&id=<?= $pelicula['id'] ?>">
+        <a href="index.php?accion=detalle&id=<?= (int) $pelicula['id'] ?>">
             Ver Detalle
         </a>
 

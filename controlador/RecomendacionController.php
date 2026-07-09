@@ -26,74 +26,95 @@ class RecomendacionController
         $this->calificacionModel = new Calificacion();
     }
 
-    /**
-     * Preferencias
-     */
     public function preferencias()
     {
         $idUsuario = $_SESSION['usuario_id'];
 
-        if ($_SERVER['REQUEST_METHOD'] === 'POST') {
+        if (esMetodoPost()) {
+
+            validarTokenCSRF($_POST['csrf_token'] ?? '');
 
             $generos = $_POST['generos'] ?? [];
+
+            if (!is_array($generos)) {
+                $generos = [];
+            }
+
+            $generos = array_map('intval', $generos);
+            $generos = array_values(
+                array_unique(
+                    array_filter(
+                        $generos,
+                        fn($idGenero) => $idGenero >= 1 && $idGenero <= 5
+                    )
+                )
+            );
 
             $this->preferenciaModel->guardar(
                 $idUsuario,
                 $generos
             );
 
-            header(
-                "Location: index.php?accion=preferencias"
-            );
-
+            header("Location: index.php?accion=preferencias");
             exit;
         }
 
         $preferencias =
             $this->preferenciaModel
-                ->obtenerPorUsuario(
-                    $idUsuario
-                );
+                ->obtenerPorUsuario($idUsuario);
 
         require 'vistas/usuario/preferencias.php';
     }
 
-    /**
-     * Recomendaciones
-     */
     public function recomendaciones()
     {
         $idUsuario = $_SESSION['usuario_id'];
 
         $peliculas =
             $this->peliculaModel
-                ->recomendacionesPorUsuario(
-                    $idUsuario
-                );
+                ->recomendacionesPorUsuario($idUsuario);
 
         require 'vistas/usuario/recomendaciones.php';
     }
 
-    /**
-     * Detalle + Historial + Calificaciones
-     */
+    public function cartelera()
+    {
+        $busqueda = obtenerTexto($_GET, 'q', 100);
+        $orden = obtenerTexto($_GET, 'orden', 30);
+
+        $ordenesPermitidos = [
+            'titulo',
+            'mejor_calificadas',
+            'mas_vistas',
+            'recientes'
+        ];
+
+        if (!in_array($orden, $ordenesPermitidos, true)) {
+            $orden = 'titulo';
+        }
+
+        $peliculas =
+            $this->peliculaModel
+                ->cartelera(
+                    $busqueda,
+                    $orden
+                );
+
+        require 'vistas/usuario/cartelera.php';
+    }
+
     public function detalle()
     {
         $idPelicula =
-            (int) ($_GET['id'] ?? 0);
+            obtenerEntero($_GET, 'id');
 
         $pelicula =
             $this->peliculaModel
-                ->obtenerPorId(
-                    $idPelicula
-                );
+                ->obtenerPorId($idPelicula);
 
         if (!$pelicula) {
 
-            header(
-                "Location: index.php?accion=recomendaciones"
-            );
-
+            header("Location: index.php?accion=recomendaciones");
             exit;
         }
 
@@ -103,15 +124,23 @@ class RecomendacionController
                 $idPelicula
             );
 
-        if ($_SERVER['REQUEST_METHOD'] === 'POST') {
+        if (esMetodoPost()) {
+
+            validarTokenCSRF($_POST['csrf_token'] ?? '');
 
             $puntuacion =
-                (int) $_POST['puntuacion'];
+                obtenerEntero($_POST, 'puntuacion');
+
+            if ($puntuacion < 1 || $puntuacion > 5) {
+                die("Puntuación inválida.");
+            }
 
             $comentario =
-                sanitizar(
-                    $_POST['comentario']
-                );
+                obtenerTexto($_POST, 'comentario', 1000);
+
+            if (empty($comentario)) {
+                die("El comentario no puede estar vacío.");
+            }
 
             $this->calificacionModel
                 ->guardar(
@@ -121,26 +150,17 @@ class RecomendacionController
                     $comentario
                 );
 
-            header(
-                "Location: index.php?accion=detalle&id="
-                . $idPelicula
-            );
-
+            header("Location: index.php?accion=detalle&id=" . $idPelicula);
             exit;
         }
 
         $comentarios =
             $this->calificacionModel
-                ->obtenerPorPelicula(
-                    $idPelicula
-                );
+                ->obtenerPorPelicula($idPelicula);
 
         require 'vistas/usuario/detalle.php';
     }
 
-    /**
-     * Perfil
-     */
     public function perfil()
     {
         $idUsuario =
@@ -148,21 +168,15 @@ class RecomendacionController
 
         $usuario =
             $this->usuarioModel
-                ->obtenerPorId(
-                    $idUsuario
-                );
+                ->obtenerPorId($idUsuario);
 
         $preferencias =
             $this->preferenciaModel
-                ->nombresPreferencias(
-                    $idUsuario
-                );
+                ->nombresPreferencias($idUsuario);
 
         $historial =
             $this->historialModel
-                ->obtenerPorUsuario(
-                    $idUsuario
-                );
+                ->obtenerPorUsuario($idUsuario);
 
         require 'vistas/usuario/perfil.php';
     }

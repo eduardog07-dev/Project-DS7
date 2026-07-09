@@ -1,9 +1,16 @@
-<?php require 'vistas/layout/menu.php'; ?>
+<?php
+if (!defined('APP_INICIO')) {
+    http_response_code(403);
+    exit;
+}
+
+require 'vistas/layout/menu.php';
+?>
 <link rel="stylesheet" href="assets/css/estilos.css">
 <h1>Dashboard Administrador</h1>
 
 <p>
-    Bienvenido <?= htmlspecialchars($_SESSION['nombre']) ?>
+    Bienvenido <?= escapar($_SESSION['nombre']) ?>
 </p>
 
 <hr>
@@ -45,9 +52,21 @@
     </li>
 
     <li>
-        <a href="webservices/importar.php" target="_blank">
-            Importar Películas desde JSON
-        </a>
+        <form
+            method="POST"
+            action="webservices/importar.php"
+            target="_blank">
+
+            <input
+                type="hidden"
+                name="csrf_token"
+                value="<?= generarTokenCSRF() ?>">
+
+            <button type="submit">
+                Importar Películas desde JSON
+            </button>
+
+        </form>
     </li>
 
 </ul>
@@ -63,9 +82,18 @@
     </li>
 
     <li>
-        <a href="index.php?accion=logout">
-            Cerrar Sesión
-        </a>
+        <form method="POST" action="index.php?accion=logout">
+
+            <input
+                type="hidden"
+                name="csrf_token"
+                value="<?= generarTokenCSRF() ?>">
+
+            <button type="submit">
+                Cerrar Sesión
+            </button>
+
+        </form>
     </li>
 
 </ul>

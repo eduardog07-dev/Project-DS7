@@ -18,11 +18,11 @@ function cambiarTema() {
     }
 }
 
-window.onload = function () {
+window.addEventListener("load", function () {
 
     const tema = localStorage.getItem("tema");
 
-    if (tema) {
+    if (tema === "claro" || tema === "oscuro") {
 
         document.body.classList.add(tema);
 
@@ -30,4 +30,18 @@ window.onload = function () {
 
         document.body.classList.add("claro");
     }
-};
+});
+
+document.addEventListener("submit", function (event) {
+    const form = event.target;
+
+    if (!(form instanceof HTMLFormElement)) {
+        return;
+    }
+
+    const mensaje = form.dataset.confirm;
+
+    if (mensaje && !window.confirm(mensaje)) {
+        event.preventDefault();
+    }
+});

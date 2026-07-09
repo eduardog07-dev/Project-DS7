@@ -1,8 +1,20 @@
-<?php require 'vistas/layout/menu.php'; ?>
+<?php
+if (!defined('APP_INICIO')) {
+    http_response_code(403);
+    exit;
+}
+
+require 'vistas/layout/menu.php';
+?>
 <link rel="stylesheet" href="assets/css/estilos.css">
 <h1>Nueva Película</h1>
 
 <form method="POST">
+
+    <input
+        type="hidden"
+        name="csrf_token"
+        value="<?= generarTokenCSRF() ?>">
 
     <input
         type="text"

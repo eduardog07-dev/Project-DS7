@@ -1,20 +1,27 @@
-<?php require 'vistas/layout/menu.php'; ?>
+<?php
+if (!defined('APP_INICIO')) {
+    http_response_code(403);
+    exit;
+}
+
+require 'vistas/layout/menu.php';
+?>
 <link rel="stylesheet" href="assets/css/estilos.css">
 <h1>Mi Perfil</h1>
 
 <h3>
     Nombre:
-    <?= htmlspecialchars($usuario['nombre']) ?>
+    <?= escapar($usuario['nombre']) ?>
 </h3>
 
 <p>
     Email:
-    <?= htmlspecialchars($usuario['email']) ?>
+    <?= escapar($usuario['email']) ?>
 </p>
 
 <p>
     Rol:
-    <?= htmlspecialchars($usuario['rol']) ?>
+    <?= escapar($usuario['rol']) ?>
 </p>
 
 <hr>
@@ -28,7 +35,7 @@
 <?php foreach($preferencias as $preferencia): ?>
 
     <li>
-        <?= htmlspecialchars($preferencia['nombre']) ?>
+        <?= escapar($preferencia['nombre']) ?>
     </li>
 
 <?php endforeach; ?>
@@ -47,11 +54,11 @@
 
     <li>
 
-        <?= htmlspecialchars($item['titulo']) ?>
+        <?= escapar($item['titulo']) ?>
 
         -
 
-        <?= htmlspecialchars($item['fecha_vista']) ?>
+        <?= escapar($item['fecha_vista']) ?>
 
     </li>
 

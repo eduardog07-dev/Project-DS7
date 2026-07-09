@@ -1,8 +1,23 @@
 <?php
 
+define('APP_INICIO', true);
+
+require_once 'helpers/seguridad.php';
+
+<<<<<<< HEAD
+configurarEntornoSeguro();
+=======
+>>>>>>> 3835961d6659e568f65b2da3c56127bf5d6d0b85
+configurarSesionSegura();
+aplicarCabecerasSeguridad();
+
 session_start();
 
-$accion = $_GET['accion'] ?? 'home';
+$accion = obtenerTexto($_GET, 'accion', 50);
+
+if ($accion === '') {
+    $accion = 'home';
+}
 
 switch ($accion) {
 
@@ -15,11 +30,21 @@ switch ($accion) {
         break;
 
     case 'login':
-        require 'vistas/login.php';
+        require_once 'controlador/AuthController.php';
+
+        $controller = new AuthController();
+
+        $controller->mostrarLogin();
+
         break;
 
     case 'registro':
-        require 'vistas/registro.php';
+        require_once 'controlador/AuthController.php';
+
+        $controller = new AuthController();
+
+        $controller->mostrarRegistro();
+
         break;
 
     // =========================
@@ -166,6 +191,12 @@ switch ($accion) {
 
     $controller->detalle();
 
+    break;
+    
+    case 'cartelera':
+    require_once 'controlador/RecomendacionController.php';
+    $controller = new RecomendacionController();
+    $controller->cartelera();
     break;
 
     // =========================
