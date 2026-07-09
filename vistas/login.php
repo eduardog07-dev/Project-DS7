@@ -66,11 +66,7 @@ $errorLogin = obtenerFlash('login_error');
     </form>
 
     <a href="index.php?accion=registro">
-<<<<<<< HEAD
         Registrarse
-=======
-        Crear cuenta
->>>>>>> 3835961d6659e568f65b2da3c56127bf5d6d0b85
     </a>
 
 </main>

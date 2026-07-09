@@ -1,23 +1,72 @@
 [
     {
-        "titulo": "Avengers Endgame",
-        "descripcion": "Los Vengadores se reúnen para enfrentar a Thanos.",
-        "anio": 2019,
-        "imagen": "avengers.jpg",
+        "titulo": "Mad Max Fury Road",
+        "descripcion": "En un mundo postapocalíptico, un grupo intenta escapar de un tirano mientras lucha por sobrevivir.",
+        "anio": 2015,
+        "imagen": "madmax.jpg",
         "id_genero": 1
     },
     {
-        "titulo": "Toy Story",
-        "descripcion": "Los juguetes cobran vida cuando nadie los ve.",
-        "anio": 1995,
-        "imagen": "toystory.jpg",
+        "titulo": "Gladiador",
+        "descripcion": "Un general romano traicionado busca venganza mientras lucha como gladiador.",
+        "anio": 2000,
+        "imagen": "gladiador.jpg",
+        "id_genero": 1
+    },
+    {
+        "titulo": "Son Como Niños",
+        "descripcion": "Un grupo de amigos se reúne después de muchos años y vive situaciones divertidas con sus familias.",
+        "anio": 2010,
+        "imagen": "soncomoninos.jpg",
         "id_genero": 2
     },
     {
-        "titulo": "El Padrino",
-        "descripcion": "Historia de una familia de la mafia italiana.",
-        "anio": 1972,
-        "imagen": "elpadrino.jpg",
+        "titulo": "La Máscara",
+        "descripcion": "Un hombre común encuentra una máscara mágica que transforma su personalidad por completo.",
+        "anio": 1994,
+        "imagen": "lamascara.jpg",
+        "id_genero": 2
+    },
+    {
+        "titulo": "En Busca de la Felicidad",
+        "descripcion": "Un padre lucha por darle una mejor vida a su hijo mientras enfrenta problemas económicos.",
+        "anio": 2006,
+        "imagen": "enbuscadelafelicidad.jpg",
         "id_genero": 3
+    },
+    {
+        "titulo": "Forrest Gump",
+        "descripcion": "La vida de un hombre bondadoso que presencia momentos importantes de la historia moderna.",
+        "anio": 1994,
+        "imagen": "forrestgump.jpg",
+        "id_genero": 3
+    },
+    {
+        "titulo": "It",
+        "descripcion": "Un grupo de niños enfrenta a una entidad terrorífica que toma la forma de un payaso.",
+        "anio": 2017,
+        "imagen": "it.jpg",
+        "id_genero": 4
+    },
+    {
+        "titulo": "La Noche del Demonio",
+        "descripcion": "Una familia descubre que su hijo está conectado con una presencia sobrenatural peligrosa.",
+        "anio": 2010,
+        "imagen": "lanochedeldemonio.jpg",
+        "id_genero": 4
+    },
+    {
+        "titulo": "Matrix",
+        "descripcion": "Un programador descubre que la realidad en la que vive es una simulación controlada por máquinas.",
+        "anio": 1999,
+        "imagen": "matrix.jpg",
+        "id_genero": 5
+    },
+    {
+        "titulo": "Avatar",
+        "descripcion": "Un exmilitar viaja a Pandora y se involucra en el conflicto entre humanos y habitantes nativos.",
+        "anio": 2009,
+        "imagen": "avatar.jpg",
+        "id_genero": 5
     }
 ]

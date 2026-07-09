@@ -3,10 +3,7 @@
 require_once '../helpers/seguridad.php';
 require_once '../config/conexion.php';
 
-<<<<<<< HEAD
 configurarEntornoSeguro();
-=======
->>>>>>> 3835961d6659e568f65b2da3c56127bf5d6d0b85
 configurarSesionSegura();
 aplicarCabecerasSeguridad();
 session_start();
