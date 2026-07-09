@@ -52,7 +52,11 @@ class Conexion
         try {
 
             $conexion = new PDO(
+<<<<<<< HEAD
                 "mysql:host={$this->host};dbname={$this->dbname};charset={$this->charset}",
+=======
+                "mysql:host={$this->host};dbname={$this->dbname};charset=utf8mb4",
+>>>>>>> 3835961d6659e568f65b2da3c56127bf5d6d0b85
                 $this->usuario,
                 $this->password
             );

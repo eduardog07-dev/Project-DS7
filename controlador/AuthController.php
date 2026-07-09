@@ -227,11 +227,16 @@ class AuthController
 
     private function rechazarLogin($resultadoIntento = null)
     {
+<<<<<<< HEAD
         // Retardo aleatorio uniforme para dificultar ataques de temporización.
         usleep(random_int(250000, 600000));
 
         // Mensaje de bloqueo solo tras agotar los intentos permitidos (feedback
         // necesario para el usuario legítimo que quedó bloqueado por fuerza bruta).
+=======
+        usleep(random_int(250000, 600000));
+
+>>>>>>> 3835961d6659e568f65b2da3c56127bf5d6d0b85
         if (
             is_array($resultadoIntento) &&
             !empty($resultadoIntento['bloqueado'])
@@ -243,9 +248,26 @@ class AuthController
             );
         }
 
+<<<<<<< HEAD
         // Mensaje genérico e IDÉNTICO para "correo inexistente" y "contraseña
         // incorrecta". No se revela el número de intentos restantes porque solo
         // aparecía en cuentas válidas, permitiendo enumerar correos registrados.
+=======
+        if (
+            is_array($resultadoIntento) &&
+            isset($resultadoIntento['intentos_restantes'])
+        ) {
+            $intentosRestantes = (int) $resultadoIntento['intentos_restantes'];
+
+            $this->redirigirLoginConError(
+                self::MENSAJE_LOGIN_INVALIDO .
+                " Intentos restantes: " .
+                $intentosRestantes .
+                "."
+            );
+        }
+
+>>>>>>> 3835961d6659e568f65b2da3c56127bf5d6d0b85
         $this->redirigirLoginConError(self::MENSAJE_LOGIN_INVALIDO);
     }
 

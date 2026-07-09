@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 # =====================================================
 #  MovieMatch DS7 - Endurecimiento del servidor (Apache)
 # =====================================================
@@ -46,3 +47,19 @@ Options -Indexes
 
 # 6) Ocultar la firma del servidor
 ServerSignature Off
+=======
+Options -Indexes
+
+<FilesMatch "\.(sql|md|log|ini|bak|old|orig|save)$">
+    Require all denied
+</FilesMatch>
+
+<IfModule mod_rewrite.c>
+    RewriteEngine On
+
+    RewriteRule ^(\.git|\.agents|\.codex)/ - [F,L]
+    RewriteRule ^(config|controlador|helpers|modelo|vistas)/ - [F,L]
+    RewriteRule ^database\.sql$ - [F,L]
+    RewriteRule ^README\.md$ - [F,L]
+</IfModule>
+>>>>>>> 3835961d6659e568f65b2da3c56127bf5d6d0b85
