@@ -1,0 +1,22 @@
+# === Secretos: nunca subir credenciales reales ===
+config/credenciales.php
+
+# === Entorno ===
+.env
+.env.*
+
+# === Logs y temporales ===
+*.log
+logs/
+tmp/
+
+# === Sistema / editores ===
+.DS_Store
+Thumbs.db
+*.bak
+*.old
+*.orig
+*.save
+*.swp
+.vscode/
+.idea/

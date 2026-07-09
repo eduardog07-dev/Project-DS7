@@ -1,5 +1,29 @@
 <?php
 
+<<<<<<< HEAD
+/**
+ * Configura el entorno de PHP de forma segura.
+ * Por defecto oculta los errores al usuario (evita fuga de rutas, SQL,
+ * versiones, etc.) y los registra en el log del servidor.
+ * Para depurar en desarrollo: define('APP_DEBUG', true); antes de llamarla.
+ */
+function configurarEntornoSeguro()
+{
+    $debug = defined('APP_DEBUG') && APP_DEBUG === true;
+
+    error_reporting(E_ALL);
+    ini_set('display_errors', $debug ? '1' : '0');
+    ini_set('display_startup_errors', $debug ? '1' : '0');
+    ini_set('log_errors', '1');
+
+    // No exponer la versión de PHP en las cabeceras.
+    if (function_exists('header_remove')) {
+        header_remove('X-Powered-By');
+    }
+}
+
+=======
+>>>>>>> 3835961d6659e568f65b2da3c56127bf5d6d0b85
 function configurarSesionSegura()
 {
     if (session_status() !== PHP_SESSION_NONE) {
@@ -38,6 +62,19 @@ function aplicarCabecerasSeguridad()
     header('Permissions-Policy: geolocation=(), microphone=(), camera=()');
     header('Cache-Control: no-store, no-cache, must-revalidate, max-age=0');
     header('Pragma: no-cache');
+<<<<<<< HEAD
+
+    // HSTS: solo se envía bajo HTTPS (no tiene sentido ni efecto en HTTP).
+    $segura = (
+        !empty($_SERVER['HTTPS']) &&
+        $_SERVER['HTTPS'] !== 'off'
+    );
+
+    if ($segura) {
+        header('Strict-Transport-Security: max-age=31536000; includeSubDomains');
+    }
+=======
+>>>>>>> 3835961d6659e568f65b2da3c56127bf5d6d0b85
 }
 
 function sanitizar($texto)
@@ -70,8 +107,14 @@ function obtenerTexto($fuente, $clave, $maximo = 255)
 
     $texto = sanitizar((string) $fuente[$clave]);
 
+<<<<<<< HEAD
+    // Truncado seguro respetando caracteres multibyte (UTF-8).
+    if (mb_strlen($texto, 'UTF-8') > $maximo) {
+        return mb_substr($texto, 0, $maximo, 'UTF-8');
+=======
     if (strlen($texto) > $maximo) {
         return substr($texto, 0, $maximo);
+>>>>>>> 3835961d6659e568f65b2da3c56127bf5d6d0b85
     }
 
     return $texto;
